@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для самой любимой ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, #63324e, transparent 35%),
+    radial-gradient(circle at 80% 80%, #522747, transparent 40%),
+    linear-gradient(135deg, #170e23, #38162d, #160e22);
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, #ffd4e6, transparent),
+    radial-gradient(2px 2px at 50% 80%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, #ffd4e6, transparent),
+    radial-gradient(2px 2px at 10% 70%, white, transparent);
+  background-size: 220px 220px;
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 35px;
+  animation: appear 1.5s ease;
+}
+
+.heading h1 {
+  font-family: 'Great Vibes', cursive;
+  color: #ffb4d2;
+  font-size: clamp(42px, 9vw, 65px);
+  font-weight: normal;
+  text-shadow: 0 0 25px #ff6fa9;
+}
+
+.heading p {
+  color: #f4dce9;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.envelope-area {
+  width: min(340px, 90vw);
+  height: 240px;
+  position: relative;
+  perspective: 1000px;
+  cursor: pointer;
+  transition: .5s;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #f4a6c5, #d75b91);
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 49%, #bd4d7d 50%);
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  z-index: 4;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, #e77ba7, #f5b2cb);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 3;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  background: #ffb5d1;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 5;
+}
+
+.seal {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  font-size: 37px;
+  filter: drop-shadow(0 3px 5px #9a315e);
+  transition: .5s;
+}
+
+.letter {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  height: 205px;
+  top: 15px;
+  padding: 25px 17px;
+  background: #fff4f4;
+  color: #69334e;
+  border-radius: 7px;
+  text-align: center;
+  z-index: 2;
+  transition: transform 1.3s ease, height 1s ease;
+  overflow: hidden;
+}
+
+.letter h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+  color: #c94e82;
+  margin-bottom: 12px;
+}
+
+.letter p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.envelope-area.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-area.open .seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.envelope-area.open .letter {
+  transform: translateY(-190px);
+  height: 390px;
+  z-index: 6;
+}
+
+.instruction {
+  margin-top: 35px;
+  color: #f5c8dc;
+  font-size: 13px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .5; }
+}
+
+.message {
+  width: min(440px, 92vw);
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,185,215,.3);
+  backdrop-filter: blur(15px);
+  border-radius: 22px;
+  padding: 30px 23px;
+  margin-top: 35px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 1s;
+  pointer-events: none;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.message h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 43px;
+  color: #ffb4d2;
+  font-weight: normal;
+  margin-bottom: 18px;
+}
+
+.message p {
+  font-size: 14px;
+  line-height: 2;
+  color: #fff0f5;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 31px;
+  color: #ffb4d2;
+  margin-top: 20px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 10;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 1;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.open-button {
+  margin-top: 25px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #ff8fba, #ffd0df);
+  color: #652743;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(255,117,181,.3);
+  transition: .3s;
+}
+
+.open-button:hover {
+  transform: scale(1.06);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 420px) {
+  .envelope-area.open .letter {
+    transform: translateY(-170px);
+    height: 370px;
+  }
+
+  .letter p {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+  <div class="heading">
+    <h1>Для моей любимой</h1>
+    <p>С ЛЮБОВЬЮ, ОТ ВСЕГО СЕРДЦА ❤️</p>
+  </div>
+
+  <div class="envelope-area" id="envelope">
+
+    <div class="letter">
+      <h2>Моё счастье ❤️</h2>
+      <p>
+        Ты — самое прекрасное, что произошло в моей жизни.
+        Иногда даже самые красивые слова не могут передать
+        то, что я чувствую к тебе...
+      </p>
+      <br>
+      <p>Открой своё сердце и прочитай дальше 💗</p>
+    </div>
+
+    <div class="envelope"></div>
+    <div class="flap"></div>
+    <div class="seal">❤️</div>
+
+  </div>
+
+  <div class="instruction" id="instruction">
+    Нажми на конверт, чтобы открыть письмо
+  </div>
+
+  <button class="open-button" id="openButton">
+    Открыть моё письмо 💌
+  </button>
+
+  <div class="message" id="message">
+    <h2>Моя родная...</h2>
+
+    <p>
+      Я хочу, чтобы ты всегда улыбалась и никогда
+      не сомневалась в том, насколько ты дорога мне.
+      <br><br>
+      Спасибо, что ты есть в моей жизни.
+      Ты делаешь мои дни светлее, а сердце счастливее.
+      <br><br>
+      Я не обещаю, что каждый день будет идеальным,
+      но обещаю стараться делать тебя счастливой.
+      <br><br>
+      Ты — моя любимая, моя нежность и моё самое
+      дорогое сокровище Жасмилягуль моя любовь
+    </p>
+
+    <div class="signature">
+      Я люблю тебя! ❤️
+    </div>
+  </div>
+
+</main>
+
+<script>
+const envelope = document.getElementById('envelope');
+const button = document.getElementById('openButton');
+const message = document.getElementById('message');
+const instruction = document.getElementById('instruction');
+
+let isOpen = false;
+
+function openCard() {
+  if (isOpen) return;
+
+  isOpen = true;
+
+  envelope.classList.add('open');
+  instruction.textContent = 'Это письмо написано с любовью ❤️';
+  button.textContent = 'Ты моё счастье ❤️';
+
+  setTimeout(() => {
+    message.classList.add('show');
+  }, 900);
+
+  setInterval(createHeart, 450);
+}
+
+envelope.addEventListener('click', openCard);
+button.addEventListener('click', openCard);
+
+function createHeart() {
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+  heart.textContent = ['❤️','💗','💕','💖','💘'][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+  heart.style.animationDuration = (4 + Math.random() * 5) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+function createPetal() {
+  const petal = document.createElement('div');
+
+  petal.className = 'petal';
+  petal.textContent = ['🌸','🌹','✨'][
+    Math.floor(Math.random() * 3)
+  ];
+
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.fontSize = (12 + Math.random() * 15) + 'px';
+  petal.style.animationDuration = (7 + Math.random() * 7) + 's';
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 15000);
+}
+
+setInterval(createPetal, 900);
+</script>
+
+</body>
+</html>
